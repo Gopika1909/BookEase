@@ -1,10 +1,10 @@
 import { randomBytes, pbkdf2, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
-import { digest, limiter, memoryState } from '../state.ts'
-import { accountId, type Accounts } from './accounts.ts'
-import { clientIp, readInput } from '../http.ts'
+import { digest, limiter, memoryState } from '../state.js'
+import { accountId, type Accounts } from './accounts.js'
+import { clientIp, readInput } from '../http.js'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { gmailError, gmailSetup, gmailTransport } from './gmail.ts'
+import { gmailError, gmailSetup, gmailTransport } from './gmail.js'
 
 type ResetTransport = {
   sendMail(message: {

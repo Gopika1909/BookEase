@@ -1,8 +1,8 @@
 import { createHmac } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { limiter, memoryState } from '../state.ts'
-import { clientIp, readInput } from '../http.ts'
-import { SetupError, twilioClient } from './twilio.ts'
+import { limiter, memoryState } from '../state.js'
+import { clientIp, readInput } from '../http.js'
+import { SetupError, twilioClient } from './twilio.js'
 
 type TwilioResult = { sid?: string; service_sid?: string; status?: string; to?: string; code?: number }
 const expired = 'This code has expired. Please request a new one.'

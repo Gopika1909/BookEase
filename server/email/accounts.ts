@@ -1,4 +1,4 @@
-import { digest, type State } from '../state.ts'
+import { digest, type State } from '../state.js'
 
 export type Password = { salt: string; hash: Uint8Array }
 export type Reset = { digest: string; expires: number }

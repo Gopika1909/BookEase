@@ -1,6 +1,6 @@
-import { blobState } from '../../server/blob.ts'
-import { createOtpApi } from '../../server/otp/api.ts'
-import { vercelRoute } from '../../server/http.ts'
+import { blobState } from '../../server/blob.js'
+import { createOtpApi } from '../../server/otp/api.js'
+import { vercelRoute } from '../../server/http.js'
 
 const env = {
   BOOKEASE_ORIGIN: process.env.BOOKEASE_ORIGIN ?? '',

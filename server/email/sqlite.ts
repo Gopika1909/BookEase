@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
-import { digest } from '../state.ts'
-import type { Accounts, Password } from './accounts.ts'
+import { digest } from '../state.js'
+import type { Accounts, Password } from './accounts.js'
 
 export function localAccounts(): Accounts {
   mkdirSync('.bookease', { recursive: true, mode: 0o700 })

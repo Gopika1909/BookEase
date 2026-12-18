@@ -1,5 +1,5 @@
 import { BlobPreconditionFailedError, get, put } from '@vercel/blob'
-import type { State } from './state.ts'
+import type { State } from './state.js'
 
 export const blobState: State = {
   async read<T>(key: string) {

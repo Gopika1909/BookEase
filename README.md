@@ -168,7 +168,7 @@ Deploy the repository root with the Vite preset. The Node functions in `api/emai
 2. Set `BOOKEASE_ORIGIN` to the exact HTTPS origin of the site, without a trailing slash. Add the Gmail and Twilio variables above as server-side secrets.
 3. Redeploy and open the configured origin. Use a new account for the hosted site. Local SQLite accounts are separate.
 
-Run `node --test tests/auth.test.mjs` with Node 24 or newer to check the account and OTP flows with simulated providers. These tests do not send email or SMS.
+Run `npm test` to check the account and OTP flows with simulated providers. These tests do not send email or SMS.
 
 ## Demo Scope & Limitations
 
