@@ -124,8 +124,14 @@ export function Dashboard({ id, screen: page, logout, blockNavigation }: Dashboa
   const joined = sessions.find(({ call, ready }) => ready && callKey(call) === joinedKey)
   const form = useRef<HTMLFormElement>(null)
   const profile = accountFor(id)?.profile
-  const user = profile?.username || 'aanya'
-  const name = profile ? profile.first + ' ' + profile.last : 'Karina Dang'
+  const name = profile ? profile.first + ' ' + profile.last : 'Creator'
+  const accountLabel = id.includes('@')
+    ? id
+    : profile?.username
+      ? '@' + profile.username
+      : id.startsWith('sms:')
+        ? 'Mobile sign-in'
+        : 'Demo account'
   const initials = (text: string) =>
     text
       .split(' ')
@@ -254,11 +260,17 @@ export function Dashboard({ id, screen: page, logout, blockNavigation }: Dashboa
       </div>
       <div className="nav-label">Your website</div>
       <button className="site-link creator-link" onClick={() => go('website')}>
-        <span className="initials">{profile ? initials(name) : 'AK'}</span>
+        <span className="initials">{initials(name)}</span>
         <span>
-          creators.app/
-          <wbr />
-          {user}
+          {profile ? (
+            <>
+              creators.app/
+              <wbr />
+              {profile.username}
+            </>
+          ) : (
+            'Your website'
+          )}
         </span>
         <ChevronRight size={16} />
       </button>
@@ -287,10 +299,14 @@ export function Dashboard({ id, screen: page, logout, blockNavigation }: Dashboa
           </div>
         )}
         <button className="site-link" onClick={() => setAccount(!account)} aria-expanded={account}>
-          {profile ? <img src={profile.photo} alt="" /> : <span className="initials">KD</span>}
+          {profile?.photo ? (
+            <img src={profile.photo} alt="" />
+          ) : (
+            <span className="initials">{initials(name)}</span>
+          )}
           <span>
             {name}
-            <small>{id.includes('@') ? id : 'karinadang.design@gmail.com'}</small>
+            <small title={accountLabel}>{accountLabel}</small>
           </span>
           <span>
             <ChevronUp size={16} />
@@ -339,7 +355,7 @@ export function Dashboard({ id, screen: page, logout, blockNavigation }: Dashboa
   else if (page === 'home')
     content = (
       <>
-        <h1>Good afternoon, {profile?.first || 'Aanya'}</h1>
+        <h1>Good afternoon{profile && ', ' + profile.first}</h1>
         <p>Here’s what’s happening with your page today.</p>
         <div className="skeleton">
           {[0, 1, 2, 3, 4, 5].map((n) => (
@@ -392,7 +408,7 @@ export function Dashboard({ id, screen: page, logout, blockNavigation }: Dashboa
         <div className="floating-link">
           <Globe size={15} />
           <div>
-            Your booking page<strong>creator.link/{profile?.username || 'aisha'}</strong>
+            Your booking page<strong>{profile ? 'creator.link/' + profile.username : link}</strong>
           </div>
           <button
             className="outline"
