@@ -60,7 +60,7 @@
     box-shadow: 0 0 0 3px #5555791a;
   }
 
-  /* Transforming the dialog would move fixed reminders. */
+  /* Transforming the dialog would move fixed reminders */
   dialog[open]::backdrop,
   .shade {
     animation: fade-in 150ms ease-out;
