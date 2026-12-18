@@ -1,0 +1,142 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --control-fade: 140ms ease-out;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: ease-in-out;
+    pointer-events: none;
+  }
+
+  @supports not selector(::view-transition-new(root)) {
+    .dashboard:not(.public-page) {
+      animation: fade-in 180ms ease-out;
+    }
+  }
+
+  button:not(.shade),
+  .creator-menu a {
+    transition:
+      background-color var(--control-fade),
+      border-color var(--control-fade),
+      color var(--control-fade),
+      box-shadow var(--control-fade),
+      filter var(--control-fade),
+      scale 120ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    button:is(.primary, .join, .dark, .danger, .outline, .ready, .creator-cta):enabled:hover {
+      box-shadow: 0 2px 6px #19191f1a;
+    }
+  }
+  button:enabled:not(.shade):active,
+  .creator-menu a:active {
+    scale: 0.98;
+    transition-duration: 70ms;
+  }
+
+  :where(
+    input:not([type='range'], [type='checkbox']),
+    textarea,
+    select,
+    .decline-note,
+    .select-zone,
+    .select-rule
+  ) {
+    transition:
+      border-color var(--control-fade),
+      box-shadow var(--control-fade);
+  }
+  :where(
+    input:not([type='range'], [type='checkbox']),
+    textarea:not(.decline-note textarea),
+    .history-tools select
+  ):focus,
+  :is(.decline-note, .select-zone, .select-rule):focus-within {
+    box-shadow: 0 0 0 3px #5555791a;
+  }
+
+  /* Transforming the dialog would move fixed reminders. */
+  dialog[open]::backdrop,
+  .shade {
+    animation: fade-in 150ms ease-out;
+  }
+  dialog[open] > :is(.card, .confirm, .calendar),
+  .profile-layer > .profile {
+    animation: panel-in 180ms var(--ease-out);
+  }
+  dialog[open] > .drawer,
+  .sidebar.open {
+    animation: drawer-in 200ms var(--ease-out);
+  }
+  .sidebar.open {
+    --drawer-offset: -12px;
+  }
+  :is(.popover, .call-actions, .creator-menu, .account-menu) {
+    animation: menu-in 140ms var(--ease-out);
+  }
+  .account-menu,
+  .call-actions {
+    --menu-offset: 4px;
+  }
+  :is(.call-notice, .toast, .booking-form, .booking-receipt, .booking-history, .history-body, .crop, .error) {
+    animation: fade-in 170ms ease-out;
+  }
+
+  .booking-status {
+    transition:
+      background-color 220ms ease-out,
+      color 220ms ease-out;
+  }
+  .booking-status.confirmed {
+    animation: confirmation-glow 420ms ease-out;
+  }
+  :is(.booking-status.confirmed, .toast) .lucide-check :is(path, polyline) {
+    stroke-dasharray: 24;
+    animation: draw-check 280ms var(--ease-out);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    scale: 0.99;
+  }
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    translate: var(--drawer-offset, 12px) 0;
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--menu-offset, -4px);
+  }
+}
+@keyframes confirmation-glow {
+  from {
+    box-shadow: 0 0 0 0 #16a55b36;
+  }
+  to {
+    box-shadow: 0 0 0 6px #16a55b00;
+  }
+}
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

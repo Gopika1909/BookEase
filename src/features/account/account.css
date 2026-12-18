@@ -1,0 +1,411 @@
+.card {
+  width: min(560px, 100%);
+  min-width: 0;
+  margin: auto;
+  padding: 48px;
+  background: white;
+  border: 1px solid #dfdfe6;
+  border-radius: 24px;
+  box-shadow:
+    0 6px 12px #1616280d,
+    0 2px 4px #16162808;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.card h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #323246;
+}
+.card p {
+  margin-top: 4px;
+  color: #5e5e6e;
+  overflow-wrap: anywhere;
+}
+.welcome {
+  text-align: center;
+}
+.logo {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(-45deg, #f5f5f5 0 3px, #eaeaea 3px 6px);
+}
+.welcome h2,
+.crop h2 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.label-row,
+.identity,
+.zoom,
+.crop-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.label-row {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 24px 0;
+  font-weight: 600;
+}
+.label-row button,
+.social button,
+.primary,
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.label-row button {
+  font-weight: 400;
+}
+.primary,
+.social button {
+  background: var(--ink);
+  border-radius: 8px;
+  min-height: 48px;
+  color: white;
+  width: 100%;
+  margin-top: 24px;
+  font-weight: 500;
+}
+.primary:disabled {
+  color: #9898a2;
+  background: #e6e6e9;
+}
+.primary.purple {
+  background: var(--purple);
+}
+.social {
+  margin: 32px -48px 0;
+  padding: 30px 48px 0;
+  border-top: 1px solid #eee;
+}
+.social button {
+  margin: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: #fafaf9;
+  color: var(--ink);
+  border-radius: 14px;
+}
+.social button + button {
+  margin-top: 12px;
+}
+.phone {
+  padding-bottom: 32px;
+}
+.back {
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  height: 16px;
+  margin-bottom: 24px;
+}
+.identity {
+  background: #f1f0ed;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.identity span {
+  overflow-wrap: anywhere;
+}
+.identity button,
+.forgot {
+  font-weight: 600;
+  color: var(--ink);
+}
+.password {
+  position: relative;
+  margin-top: 24px;
+}
+.password input {
+  padding-right: 48px !important;
+}
+.password button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 48px;
+}
+.hint,
+.forgot,
+.note,
+.error,
+.suggestions,
+.profile-url,
+.replace {
+  font-size: 14px;
+  line-height: 20px;
+}
+.hint,
+.note,
+.profile-url {
+  color: var(--gray);
+  margin-top: 10px;
+}
+.forgot {
+  display: block;
+  margin: 10px 0 0 auto;
+}
+.error {
+  margin-top: 10px;
+  text-align: left;
+  justify-content: flex-start;
+  color: #e53b3b;
+  gap: 6px;
+  font-size: 13px;
+}
+.note {
+  margin-top: 20px;
+}
+.note button {
+  color: #424252;
+  font-weight: 500;
+}
+.digits {
+  display: flex;
+  gap: clamp(6px, 1.8vw, 24px);
+  margin-top: 24px;
+}
+.digits input:not([type='checkbox']) {
+  text-align: center;
+  font-size: 20px;
+  padding: 0;
+  flex: 1;
+}
+.digits input[aria-invalid='true'] {
+  color: var(--red);
+}
+.otp .note {
+  text-align: center;
+}
+.profile-layer {
+  position: relative;
+  margin: auto;
+  width: min(440px, 100%);
+}
+@media (min-height: 800px) and (min-width: 700px) {
+  .profile-layer {
+    top: 42px;
+  }
+}
+.profile,
+.crop {
+  text-align: center;
+  padding: 44px 40px;
+  border-radius: 16px;
+}
+.profile h2 {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.profile p {
+  font-size: 14px;
+  margin: 16px 0 20px;
+}
+.avatar {
+  height: 88px;
+  width: 88px;
+  margin: auto;
+  background: #dadada;
+  color: gray;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.avatar.invalid {
+  outline: 1px solid var(--red);
+}
+.avatar img {
+  border-radius: 50%;
+  width: 100%;
+}
+.avatar span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #313143;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+}
+.replace {
+  margin-top: 8px;
+  text-decoration: underline;
+  font-size: 12px;
+}
+.profile .error {
+  justify-content: center;
+}
+.profile label {
+  display: block;
+  text-align: left;
+  min-width: 0;
+  font-size: 14px;
+  color: #525267;
+}
+.profile label input {
+  margin-top: 6px;
+  color: #333347;
+}
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+.profile-url {
+  margin: 20px auto;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.suggestions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.suggestions button {
+  font-size: 12px;
+  background: var(--pale);
+  padding: 2px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.profile .muted {
+  color: white;
+  background: #898995;
+}
+.crop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 32px;
+  box-shadow: 0 12px 30px #0003;
+  z-index: 1;
+}
+.crop p {
+  font-size: 13px;
+}
+.crop-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 20px 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f2f1ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+.crop-box > svg {
+  background: white;
+  border-radius: 50%;
+  padding: 12px;
+}
+.zoom {
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.zoom input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+.crop-actions button {
+  width: 48%;
+  margin: 0;
+}
+@media (max-width: 650px) {
+  .card {
+    padding: 28px 22px;
+    border-radius: 18px;
+    font-size: 14px;
+  }
+  .social {
+    margin: 24px -22px 0;
+    padding: 22px 22px 0;
+  }
+  .label-row {
+    margin: 20px 0 12px;
+  }
+  .label-row button {
+    gap: 3px;
+    font-size: 13px;
+  }
+  .card h2 {
+    font-size: 17px;
+  }
+  .profile h2 {
+    font-size: 23px;
+  }
+  .digits input:not([type='checkbox']) {
+    height: 46px;
+  }
+  .crop {
+    padding: 20px;
+  }
+  .back {
+    height: 36px;
+    margin-block: -10px 12px;
+  }
+  .profile label input:not([type='range']) {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .card {
+    padding-inline: 16px;
+  }
+  .social {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .names {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 660px) {
+  .card {
+    padding-block: 22px;
+  }
+  .welcome .logo {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+  }
+  .profile-layer:has(.crop) {
+    position: static;
+  }
+  .profile-layer:has(.crop) .profile {
+    display: none;
+  }
+  .crop {
+    position: static;
+    transform: none;
+  }
+  .crop-box {
+    width: min(100%, max(160px, 100dvh - 260px));
+    margin-inline: auto;
+  }
+}
