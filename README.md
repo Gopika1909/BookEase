@@ -160,12 +160,22 @@ If the Verify Service SID is not provided, the application attempts automatic lo
 
 ---
 
+## Vercel deployment
+
+Deploy the repository root with the Vite preset. The Node functions in `api/email` and `api/otp` serve the same routes as the local Vite middleware.
+
+1. Connect a **private** Vercel Blob store to the project for Production. Vercel supplies `BLOB_READ_WRITE_TOKEN`.
+2. Set `BOOKEASE_ORIGIN` to the exact HTTPS origin of the site, without a trailing slash. Add the Gmail and Twilio variables above as server-side secrets.
+3. Redeploy and open the configured origin. Use a new account for the hosted site. Local SQLite accounts are separate.
+
+Run `node --test tests/auth.test.mjs` with Node 24 or newer to check the account and OTP flows with simulated providers. These tests do not send email or SMS.
+
 ## Demo Scope & Limitations
 
 BookEase is currently implemented as a local prototype. The following limitations apply:
 
 - Creator profiles, website themes, and bookings are maintained within the current browser.
-- Email account data is stored locally using SQLite.
+- Email accounts use SQLite locally and private Vercel Blob storage on Vercel. Passwords are stored as salted hashes. Reset links and SMS challenges expire independently of storage cleanup.
 - Google and Apple authentication flows are simulated.
 - Payment processing and refunds are not connected to a live payment gateway.
 - Publishing functionality and live calls are simulated.

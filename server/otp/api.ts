@@ -1,23 +1,16 @@
 import { createHmac } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { limiter, memoryState } from '../state.ts'
+import { clientIp, readInput } from '../http.ts'
 import { SetupError, twilioClient } from './twilio.ts'
 
 type TwilioResult = { sid?: string; service_sid?: string; status?: string; to?: string; code?: number }
 const expired = 'This code has expired. Please request a new one.'
 
-// Rate limits reset on restart.
-export function createOtpApi(env: Record<string, string>, request = fetch) {
+type Pending = { sid: string; expires: number }
+export function createOtpApi(env: Record<string, string>, request = fetch, state = memoryState()) {
   let service: string | null = null
-  const pending = new Map<string, { sid: string; expires: number }>()
-  const sends = new Map<string, number>()
-  const limits = new Map<string, { count: number; until: number }>()
-
-  function limited(key: string, maximum: number, now: number) {
-    const entry = limits.get(key) ?? { count: 0, until: now + 600_000 }
-    limits.set(key, entry)
-    return ++entry.count > maximum
-  }
-
+  const limited = limiter(state, 600_000)
   return async function otp(req: IncomingMessage, res: ServerResponse) {
     const reply = (status: number, data: Record<string, string>) => {
       res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
@@ -28,7 +21,12 @@ export function createOtpApi(env: Record<string, string>, request = fetch) {
     if (!send && req.url !== '/verify') return fail(404, 'Unknown SMS action.')
     if (req.method !== 'POST') return fail(405, 'POST required.')
     const { origin, host } = req.headers
-    if (!origin || !host || !['http://' + host, 'https://' + host].includes(origin)) {
+    if (
+      !origin ||
+      !host ||
+      (env.BOOKEASE_ORIGIN && origin !== env.BOOKEASE_ORIGIN) ||
+      !['http://' + host, 'https://' + host].includes(origin)
+    ) {
       return fail(403, 'Use this app to request a code.')
     }
     if (req.headers['content-type']?.split(';')[0] !== 'application/json') {
@@ -36,13 +34,9 @@ export function createOtpApi(env: Record<string, string>, request = fetch) {
     }
     let input
     try {
-      let raw = ''
-      for await (const chunk of req) {
-        raw += chunk
-        if (raw.length > 512) return fail(413, 'Request too large.')
-      }
-      input = JSON.parse(raw)
-    } catch {
+      input = await readInput(req, 512)
+    } catch (err) {
+      if (err instanceof RangeError) return fail(413, 'Request too large.')
       return fail(400, 'Invalid request.')
     }
     const phone = input?.phone
@@ -60,28 +54,24 @@ export function createOtpApi(env: Record<string, string>, request = fetch) {
       return fail(503, error instanceof SetupError ? error.message : 'Check the SMS configuration.')
     }
 
-    const now = Date.now()
-    for (const [key, limit] of limits) if (now >= limit.until) limits.delete(key)
-    for (const [number, at] of sends) if (now - at >= 30_000) sends.delete(number)
-    for (const [number, item] of pending) if (now >= item.expires) pending.delete(number)
-    const active = pending.get(phone)
-    if (!send && !active) return fail(410, expired)
-    const ip = req.socket.remoteAddress
-    if (send && sends.has(phone)) return fail(429, 'Wait 30 seconds before requesting another SMS.')
-    if (limited(req.url + ':' + ip, send ? 10 : 30, now) || limited(req.url + ':' + phone, 5, now)) {
-      return fail(429, 'Too many attempts. Please try again in 10 minutes.')
-    }
     const action = send ? 'Verifications' : 'VerificationCheck'
+    const identity = 'sms:' + createHmac('sha256', env.TWILIO_AUTH_TOKEN.trim()).update(phone).digest('hex')
+    const path = 'sms/' + identity.slice(4)
     try {
+      if (
+        (await limited(action + ':' + clientIp(req), send ? 10 : 30)) ||
+        (await limited(action + ':' + identity, 5))
+      )
+        return fail(429, 'Too many attempts. Please try again in 10 minutes.')
+      const active = await state.read<Pending>(path)
+      if (!send && (!active || active.data.expires <= Date.now())) return fail(410, expired)
       service ??= await client.findService()
       if (!service) return fail(503, 'No BookEase Verify service found. Run npm run twilio:setup.')
-      if (send) {
-        if (sends.has(phone)) return fail(429, 'Wait 30 seconds before requesting another SMS.')
-        sends.set(phone, Date.now())
-      }
+      if (send && (await limited('cooldown:' + identity, 1, 30_000)))
+        return fail(429, 'Wait 30 seconds before requesting another SMS.')
       const response = await client.call(
         '/' + service + '/' + action,
-        send ? { To: phone, Channel: 'sms' } : { VerificationSid: active!.sid, Code: code },
+        send ? { To: phone, Channel: 'sms' } : { VerificationSid: active!.data.sid, Code: code },
       )
       const result: TwilioResult = await response.json()
       if (!response.ok) {
@@ -90,7 +80,6 @@ export function createOtpApi(env: Record<string, string>, request = fetch) {
           return fail(503, 'Check the Verify Service SID with npm run twilio:setup.')
         }
         if (!send && (response.status === 404 || result.code === 60202)) {
-          if (pending.get(phone) === active) pending.delete(phone)
           return fail(410, expired)
         }
         if (response.status === 429 || result.code === 60202 || result.code === 60203) {
@@ -117,15 +106,14 @@ export function createOtpApi(env: Record<string, string>, request = fetch) {
       }
       if (send) {
         if (result.status !== 'pending') return fail(502, 'SMS could not be sent. Please try again.')
-        pending.set(phone, { sid: result.sid, expires: Date.now() + 600_000 })
+        if (!(await state.write(path, { sid: result.sid, expires: Date.now() + 600_000 }, active?.version)))
+          return fail(409, 'A newer code was requested. Use the latest SMS.')
         return reply(200, { status: 'pending' })
       }
-      if (pending.get(phone) !== active || result.sid !== active?.sid) return fail(410, expired)
+      if (!active || result.sid !== active.data.sid) return fail(410, expired)
       if (result.status !== 'approved') return fail(400, 'Incorrect code. Check your SMS and try again.')
-      pending.delete(phone)
-      // Avoid storing phone numbers in the browser.
-      const identity =
-        'sms:' + createHmac('sha256', env.TWILIO_AUTH_TOKEN.trim()).update(phone).digest('hex')
+      if (!(await state.write(path, { sid: result.sid, expires: 0 }, active.version)))
+        return fail(410, expired)
       return reply(200, { status: 'approved', identity })
     } catch (error) {
       if (error instanceof SetupError) return fail(503, error.message)
