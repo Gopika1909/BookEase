@@ -9,3 +9,4 @@ const env = {
   TWILIO_VERIFY_SERVICE_SID: process.env.TWILIO_VERIFY_SERVICE_SID ?? '',
 }
 export default vercelRoute('otp', createOtpApi(env, fetch, blobState))
+

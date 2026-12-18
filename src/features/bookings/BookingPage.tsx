@@ -260,3 +260,4 @@ function BookingForm({ data, name, submit }: Pick<Props, 'data' | 'name' | 'subm
     </form>
   )
 }
+

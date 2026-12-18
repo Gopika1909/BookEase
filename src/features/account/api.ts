@@ -36,3 +36,4 @@ export async function requestSms(number: string, code?: string): Promise<string>
   }
   throw new Error('Unexpected SMS response. Please try again.')
 }
+

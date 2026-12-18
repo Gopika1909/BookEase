@@ -66,3 +66,4 @@ export function BookingSetup({ start }: { start: () => void }) {
     </>
   )
 }
+

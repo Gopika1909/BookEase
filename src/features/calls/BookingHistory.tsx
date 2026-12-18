@@ -98,3 +98,4 @@ export function BookingHistory({ data, completed }: { data: BookingData; complet
     </section>
   )
 }
+

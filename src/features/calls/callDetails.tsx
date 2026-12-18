@@ -31,3 +31,4 @@ export function kind(call: Call, size = 13) {
 export function when(call: Call) {
   return displayDate(call.day) + ' · ' + call.at
 }
+

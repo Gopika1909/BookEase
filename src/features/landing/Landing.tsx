@@ -35,3 +35,4 @@ export function Landing({ start }: { start: () => void }) {
     </div>
   )
 }
+

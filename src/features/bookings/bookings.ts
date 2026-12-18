@@ -141,3 +141,4 @@ export function responseTime(call: Call) {
   const minutes = Math.ceil((call.booking.expiresAt - Date.now()) / minute)
   return minutes >= 60 ? Math.ceil(minutes / 60) + 'h' : Math.max(1, minutes) + 'm'
 }
+
