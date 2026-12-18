@@ -51,4 +51,3 @@ export async function matchesPassword(id: string, value: string) {
   )
   return btoa(String.fromCharCode(...new Uint8Array(bytes))) === stored.digest
 }
-

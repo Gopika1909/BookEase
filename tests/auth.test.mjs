@@ -107,4 +107,3 @@ test('OTP flows across requests and cannot be replayed', async (t) => {
   assert.equal((await post('otp/verify', check, 200)).status, 'approved')
   await post('otp/verify', check, 410)
 })
-

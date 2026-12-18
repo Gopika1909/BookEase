@@ -19,4 +19,3 @@ export function useDismiss(close: () => void, open = true) {
   }, [close, open])
   return ref
 }
-

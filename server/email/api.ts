@@ -147,4 +147,3 @@ export function createEmailApi(
       res.end(JSON.stringify({ error: 'Could not update the account. Please try again.' }))
     })
 }
-

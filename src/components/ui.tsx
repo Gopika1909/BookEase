@@ -53,4 +53,3 @@ export function ErrorText({ children }: { children: ReactNode }) {
     </div>
   )
 }
-

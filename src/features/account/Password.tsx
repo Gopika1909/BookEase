@@ -147,4 +147,3 @@ export function Password({
     </form>
   )
 }
-

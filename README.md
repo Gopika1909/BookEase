@@ -222,4 +222,3 @@ npm run preview
 ```
 
 The email and SMS integrations require the backend server to be running.
-

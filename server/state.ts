@@ -44,4 +44,3 @@ export function limiter(state: State, duration: number) {
     return true
   }
 }
-

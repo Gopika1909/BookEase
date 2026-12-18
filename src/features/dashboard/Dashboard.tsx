@@ -465,4 +465,3 @@ export function Dashboard({ id, screen: page, logout, blockNavigation }: Dashboa
     </div>
   )
 }
-

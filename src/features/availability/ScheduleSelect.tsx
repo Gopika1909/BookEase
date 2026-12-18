@@ -106,4 +106,3 @@ export function ScheduleSelect({
     </div>
   )
 }
-

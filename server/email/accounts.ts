@@ -52,4 +52,3 @@ export function sharedAccounts(state: State): Accounts {
     },
   }
 }
-

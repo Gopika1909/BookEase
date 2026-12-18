@@ -34,4 +34,3 @@ export function gmailError(error: unknown) {
   if (code === 'EENVELOPE') return 'Gmail could not accept this email address. Use Edit to check it.'
   return 'Could not send through Gmail. Check the server connection and try again.'
 }
-
